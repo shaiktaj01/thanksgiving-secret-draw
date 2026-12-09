@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thanksgiving Secret Gift Draw</title>
+<style>
+:root{--green:#173f32;--deep:#102c24;--gold:#d7a94b;--cream:#fff8e9;--ink:#23352d;--muted:#718078}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#f7e7c7,transparent 35%),linear-gradient(135deg,#f8f1e4,#e6eee5)}
+header{background:var(--deep);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}header b{letter-spacing:.08em}header span{color:#e8c879;font:12px Arial}
+main{max-width:980px;margin:34px auto;padding:0 18px}.hero{text-align:center;padding:34px 20px 22px}.eyebrow{color:#99712d;letter-spacing:.22em;font:700 11px Arial;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);margin:12px 0;color:var(--green)}.hero p{font:15px/1.6 Arial;color:#65736b;max-width:560px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#fffdf7;border:1px solid #e8dcc5;border-radius:20px;padding:25px;box-shadow:0 14px 38px #243c2812}.card h2{margin:0 0 8px;color:var(--green);font-size:25px}.sub{font:13px/1.5 Arial;color:var(--muted);margin:0 0 18px}label{display:block;font:700 12px Arial;margin:14px 0 7px}input,select,textarea{width:100%;border:1px solid #d8d5c9;border-radius:10px;padding:12px;background:white;font:14px Arial;color:var(--ink)}textarea{min-height:150px;resize:vertical}.btn{border:0;border-radius:999px;background:var(--green);color:white;padding:13px 19px;font:700 13px Arial;cursor:pointer;margin-top:14px}.btn.gold{background:var(--gold);color:#2d281b}.btn:disabled{opacity:.5;cursor:not-allowed}.wide{width:100%}.hidden{display:none!important}.result{margin-top:18px;padding:18px;border-radius:14px;background:#f4ead5;text-align:center}.result strong{display:block;font-size:28px;color:var(--green);margin:8px}.status{font:13px Arial;margin-top:12px;color:var(--muted)}.list{font:14px/1.8 Arial;padding-left:20px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#e7f0e9;color:#286146;font:11px Arial}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee7d9;padding:9px 0;font:13px Arial}.note{font:12px/1.5 Arial;color:#7a7569;margin-top:15px}.footer{text-align:center;color:#79837c;font:11px Arial;padding:25px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:18px}header{padding:15px}}
+</style>
+</head>
+<body>
+<header><b>✦ OFFICE GIFT EXCHANGE</b><span>THANKSGIVING EDITION</span></header>
+<main>
+<section class="hero"><div class="eyebrow">A little gratitude. A little surprise.</div><h1>Secret Gift Draw</h1><p>Pick your name, reveal your secret person, and keep the surprise safe until gift day.</p></section>
+<div class="grid">
+<section class="card">
+<h2>🎁 Find your secret person</h2><p class="sub">Everyone uses this same office link. Select your own name to continue.</p>
+<label for="employee">Your name</label><select id="employee"><option value="">Loading names…</option></select>
+<button class="btn gold wide" id="reveal">Reveal my secret person</button>
+<div id="employeeResult" class="result hidden"></div><div id="employeeStatus" class="status" aria-live="polite"></div>
+<p class="note">Please select only your own name. Without a PIN or sign-in, the app cannot verify who is using a name.</p>
+</section>
+<section class="card">
+<h2>🍂 Host dashboard</h2><p class="sub">Create a draw and check who has completed their reveal. Assignments are never shown here.</p>
+<label for="adminPass">Host password</label><input id="adminPass" type="password" placeholder="Enter host password">
+<label for="names">Employee names (one per line)</label><textarea id="names" placeholder="Paste employee names here, one name per line"></textarea>
+<button class="btn wide" id="create">Create / reset draw</button>
+<button class="btn wide" id="refresh" style="background:#63786d">Refresh completion status</button>
+<div id="hostStatus" class="status" aria-live="polite"></div><div id="dashboard"></div>
+<p class="note">Creating a new draw replaces the previous draw and resets all reveal status. Keep the host password private.</p>
+</section>
+</div>
+<div class="footer">Made for sharing gratitude • Keep your gift assignment secret</div>
+</main>
+<script>
+const FUNCTION_URL = "https://wbvmlurssclohxiwvidj.supabase.co/functions/v1/secret-draw";
+const PUBLISHABLE_KEY = "sb_publishable_LP_LpfQ5bkzbhWdsnVwlsQ_pTzMKejp";
+const $ = id => document.getElementById(id);
+async function api(action, body={}) {
+ const r = await fetch(FUNCTION_URL, {method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLISHABLE_KEY,"Authorization":"Bearer "+PUBLISHABLE_KEY},body:JSON.stringify({action,...body})});
+ const data = await r.json().catch(()=>({error:"Unexpected server response"}));
+ if(!r.ok) throw new Error(data.error || "Request failed");
+ return data;
+}
+function say(id,msg){$(id).textContent=msg}
+async function loadNames(){
+ try{
+  const d=await api("participants");
+  const sel=$("employee");sel.innerHTML='<option value="">-- Select your name --</option>';
+  d.participants.forEach(p=>{const o=document.createElement("option");o.value=p.name;o.textContent=p.name+(p.revealed?" — Already revealed":"");o.disabled=p.revealed;sel.appendChild(o)});
+  if(!d.participants.length) say("employeeStatus","The host has not created the draw yet.");
+ }catch(e){$("employee").innerHTML='<option value="">Names will appear after host setup</option>';say("employeeStatus",e.message)}
+}
+$("reveal").onclick=async()=>{
+ const name=$("employee").value;if(!name){say("employeeStatus","Please select your name first.");return}
+ $("reveal").disabled=true;$("employeeResult").classList.add("hidden");say("employeeStatus","Revealing…");
+ try{const d=await api("reveal",{name});$("employeeResult").innerHTML="Your secret person is<strong></strong><div>🎁 Keep it a secret!</div>";$("employeeResult").querySelector("strong").textContent=d.recipient;$("employeeResult").classList.remove("hidden");say("employeeStatus","Your reveal is complete. This name cannot be revealed again.");await loadNames()}
+ catch(e){say("employeeStatus",e.message);await loadNames()}finally{$("reveal").disabled=false}
+};
+$("create").onclick=async()=>{
+ const password=$("adminPass").value;const names=$("names").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!password){say("hostStatus","Enter the host password.");return}
+ if(names.length<2){say("hostStatus","Enter at least 2 names, one per line.");return}
+ $("create").disabled=true;say("hostStatus","Creating draw…");
+ try{const d=await api("setup",{password,names});say("hostStatus",`Draw created for ${d.count} employees. Share this same page URL with everyone.`);await loadNames();await refreshDashboard()}
+ catch(e){say("hostStatus",e.message)}finally{$("create").disabled=false}
+};
+async function refreshDashboard(){
+ const password=$("adminPass").value;if(!password){say("hostStatus","Enter host password first.");return}
+ try{const d=await api("status",{password});$("dashboard").innerHTML="";d.participants.forEach(p=>{const div=document.createElement("div");div.className="row";const n=document.createElement("span");n.textContent=p.name;const s=document.createElement("span");s.className="pill";s.textContent=p.revealed?"Revealed":"Pending";div.append(n,s);$("dashboard").append(div)});say("hostStatus",`${d.participants.length} employees • ${d.participants.filter(p=>p.revealed).length} revealed`)}
+ catch(e){say("hostStatus",e.message)}
+}
+$("refresh").onclick=refreshDashboard;
+loadNames();
+</script>
+</body></html>
