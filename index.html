@@ -5,48 +5,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thanksgiving Secret Gift Draw</title>
+
 <style>
-:root{--green:#173f32;--deep:#102c24;--gold:#d7a94b;--cream:#fff8e9;--ink:#23352d;--muted:#718078}
+:root{
+ --green:#173f32;
+ --deep:#102c24;
+ --gold:#d7a94b;
+ --cream:#fff8e9;
+ --ink:#23352d;
+ --muted:#718078
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#f7e7c7,transparent 35%),linear-gradient(135deg,#f8f1e4,#e6eee5)}
-header{background:var(--deep);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:var(--ink);
+ background:radial-gradient(circle at 15% 10%,#f7e7c7,transparent 35%),linear-gradient(135deg,#f8f1e4,#e6eee5)
+}
+header{
+ background:var(--deep);
+ color:#fff;
+ padding:18px 24px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center
+}
 header b{letter-spacing:.08em}
 header span{color:#e8c879;font:12px Arial}
 main{max-width:1050px;margin:34px auto;padding:0 18px}
 .hero{text-align:center;padding:34px 20px 22px}
-.eyebrow{color:#99712d;letter-spacing:.22em;font:700 11px Arial;text-transform:uppercase}
-.hero h1{font-size:clamp(34px,6vw,58px);margin:12px 0;color:var(--green)}
-.hero p{font:15px/1.6 Arial;color:#65736b;max-width:560px;margin:0 auto}
-.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
-.card{background:#fffdf7;border:1px solid #e8dcc5;border-radius:20px;padding:25px;box-shadow:0 14px 38px #243c2812;min-width:0}
+.eyebrow{
+ color:#99712d;
+ letter-spacing:.22em;
+ font:700 11px Arial;
+ text-transform:uppercase
+}
+.hero h1{
+ font-size:clamp(34px,6vw,58px);
+ margin:12px 0;
+ color:var(--green)
+}
+.hero p{
+ font:15px/1.6 Arial;
+ color:#65736b;
+ max-width:560px;
+ margin:0 auto
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1.25fr;
+ gap:18px
+}
+.card{
+ background:#fffdf7;
+ border:1px solid #e8dcc5;
+ border-radius:20px;
+ padding:25px;
+ box-shadow:0 14px 38px #243c2812;
+ min-width:0
+}
 .card h2{margin:0 0 8px;color:var(--green);font-size:25px}
 .sub{font:13px/1.5 Arial;color:var(--muted);margin:0 0 18px}
 label{display:block;font:700 12px Arial;margin:14px 0 7px}
-input,select,textarea{width:100%;border:1px solid #d8d5c9;border-radius:10px;padding:12px;background:white;font:14px Arial;color:var(--ink)}
+input,select,textarea{
+ width:100%;
+ border:1px solid #d8d5c9;
+ border-radius:10px;
+ padding:12px;
+ background:white;
+ font:14px Arial;
+ color:var(--ink)
+}
 textarea{min-height:150px;resize:vertical}
-.btn{border:0;border-radius:999px;background:var(--green);color:white;padding:13px 19px;font:700 13px Arial;cursor:pointer;margin-top:14px}
+.btn{
+ border:0;
+ border-radius:999px;
+ background:var(--green);
+ color:white;
+ padding:13px 19px;
+ font:700 13px Arial;
+ cursor:pointer;
+ margin-top:14px
+}
 .btn.gold{background:var(--gold);color:#2d281b}
 .btn.secondary{background:#63786d}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .wide{width:100%}
 .hidden{display:none!important}
-.result{margin-top:18px;padding:22px;border-radius:14px;background:#f4ead5;text-align:center}
-.result strong{display:block;font-size:clamp(22px,4vw,30px);color:var(--green);margin:12px 0;overflow-wrap:anywhere}
+.result{
+ margin-top:18px;
+ padding:22px;
+ border-radius:14px;
+ background:#f4ead5;
+ text-align:center
+}
+.result strong{
+ display:block;
+ font-size:clamp(22px,4vw,30px);
+ color:var(--green);
+ margin:12px 0;
+ overflow-wrap:anywhere
+}
 .status{font:13px/1.5 Arial;margin-top:12px;color:var(--muted)}
 .note{font:12px/1.5 Arial;color:#7a7569;margin-top:15px}
 .footer{text-align:center;color:#79837c;font:11px Arial;padding:25px}
 .section-title{font:700 14px Arial;color:var(--green);margin:24px 0 8px}
 .id-list{display:grid;gap:9px;margin-top:12px}
-.id-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eee7d9}
+.id-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ align-items:center;
+ padding:9px 0;
+ border-bottom:1px solid #eee7d9
+}
 .id-name{font:12px/1.4 Arial;font-weight:700;overflow-wrap:anywhere}
 .id-row input{padding:10px}
-.assignment-list{margin-top:16px;border:1px solid #e8dcc5;border-radius:12px;overflow:hidden}
-.assignment-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;padding:11px 12px;border-bottom:1px solid #eee7d9;font:12px/1.4 Arial;align-items:center}
+.assignment-list{
+ margin-top:16px;
+ border:1px solid #e8dcc5;
+ border-radius:12px;
+ overflow:hidden
+}
+.assignment-row{
+ display:grid;
+ grid-template-columns:1fr 1fr auto;
+ gap:10px;
+ padding:11px 12px;
+ border-bottom:1px solid #eee7d9;
+ font:12px/1.4 Arial;
+ align-items:center
+}
 .assignment-row:last-child{border-bottom:0}
 .assignment-head{background:#f4ead5;font-weight:700;color:var(--green)}
-.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#e7f0e9;color:#286146;font:11px Arial;white-space:nowrap}
+.pill{
+ display:inline-block;
+ border-radius:20px;
+ padding:4px 9px;
+ background:#e7f0e9;
+ color:#286146;
+ font:11px Arial;
+ white-space:nowrap
+}
 .pill.pending{background:#f5ead0;color:#805e1e}
 .small{font:11px/1.5 Arial;color:var(--muted)}
+
 @media(max-width:760px){
  .grid{grid-template-columns:1fr}
  .hero{padding-top:18px}
@@ -60,78 +164,98 @@ textarea{min-height:150px;resize:vertical}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<b>✦ OFFICE GIFT EXCHANGE</b>
-<span>THANKSGIVING EDITION</span>
+ <b>✦ OFFICE GIFT EXCHANGE</b>
+ <span>THANKSGIVING EDITION</span>
 </header>
 
 <main>
+
 <section class="hero">
-<div class="eyebrow">A little gratitude. A little surprise.</div>
-<h1>Secret Gift Draw</h1>
-<p>Pick your name, verify your Employee ID, reveal your secret person, and keep the surprise safe until gift day.</p>
+ <div class="eyebrow">A little gratitude. A little surprise.</div>
+ <h1>Secret Gift Draw</h1>
+ <p>Pick your name, verify your Employee ID, reveal your secret person, and keep the surprise safe until gift day.</p>
 </section>
 
 <div class="grid">
 
 <!-- EMPLOYEE SECTION -->
 <section class="card">
-<h2>🎁 Find your secret person</h2>
-<p class="sub">Select your own name and enter your Employee ID to reveal your assignment.</p>
+ <h2>🎁 Find your secret person</h2>
+ <p class="sub">Select your own name and enter your Employee ID to reveal your assignment.</p>
 
-<label for="employee">Your name</label>
-<select id="employee">
-<option value="">Loading names…</option>
-</select>
+ <label for="employee">Your name</label>
+ <select id="employee">
+  <option value="">Loading names…</option>
+ </select>
 
-<label for="employeeId">Employee ID</label>
-<input id="employeeId" type="password" placeholder="Enter your Employee ID" autocomplete="off">
+ <label for="employeeId">Employee ID</label>
+ <input id="employeeId" type="password" placeholder="Enter your Employee ID" autocomplete="off">
 
-<button class="btn gold wide" id="reveal">Reveal my secret person</button>
+ <button class="btn gold wide" id="reveal">Reveal my secret person</button>
 
-<div id="employeeResult" class="result hidden"></div>
-<div id="employeeStatus" class="status" aria-live="polite"></div>
+ <div id="employeeResult" class="result hidden"></div>
+ <div id="employeeStatus" class="status" aria-live="polite"></div>
 
-<p class="note">Use your own Employee ID only. Each employee can reveal their assignment once.</p>
+ <p class="note">Use your own Employee ID only. Each employee can reveal their assignment once.</p>
 </section>
 
-<!-- ADMIN SECTION -->
-<section class="card">
-<h2>🍂 Host dashboard</h2>
-<p class="sub">Manage employees, fixed assignments, random draw and completion status.</p>
+<!-- ADMIN LOGIN -->
+<section class="card" id="adminLoginCard">
+ <h2>🔐 Host Login</h2>
+ <p class="sub">Authorized access only. Please login to manage the gift draw.</p>
 
-<label for="adminPass">Host password</label>
-<input id="adminPass" type="password" placeholder="Enter host password" autocomplete="current-password">
+ <label for="adminPass">Host password</label>
+ <input id="adminPass" type="password" placeholder="Enter host password" autocomplete="current-password">
 
-<div class="section-title">1. Employee names</div>
-<label for="names">Enter names (one per line)</label>
-<textarea id="names"></textarea>
+ <button class="btn gold wide" id="adminLogin">Admin Login</button>
 
-<div class="section-title">2. Employee IDs</div>
-<p class="small">Enter the correct Employee ID next to each employee name. IDs are hashed by the backend before storage.</p>
-<div id="employeeIdFields" class="id-list"></div>
-
-<div class="section-title">3. Fixed assignments</div>
-<p class="small">Format: Secret Santa | Recipient. Remaining assignments will be generated randomly.</p>
-<textarea id="fixedAssignments" style="min-height:165px"></textarea>
-
-<button class="btn wide" id="create">Create / reset draw</button>
-<button class="btn secondary wide" id="refresh">Refresh admin preview</button>
-
-<div id="hostStatus" class="status" aria-live="polite"></div>
-<div id="dashboard"></div>
-
-<p class="note">Creating a new draw replaces the previous draw and resets all reveal statuses. Keep the host password private. Only the host dashboard can display the full assignments.</p>
+ <div id="hostStatus" class="status" aria-live="polite"></div>
 </section>
+
+<!-- ADMIN DASHBOARD - HIDDEN BY DEFAULT -->
+<section class="card hidden" id="adminPanel">
+
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <h2>🍂 Host dashboard</h2>
+  <button class="btn secondary" id="adminLogout" style="margin-top:0">Logout</button>
+ </div>
+
+ <p class="sub">Manage employees, fixed assignments, random draw and completion status.</p>
+
+ <div class="section-title">1. Employee names</div>
+ <label for="names">Enter names (one per line)</label>
+ <textarea id="names"></textarea>
+
+ <div class="section-title">2. Employee IDs</div>
+ <p class="small">Enter the correct Employee ID next to each employee name. IDs are hashed by the backend before storage.</p>
+ <div id="employeeIdFields" class="id-list"></div>
+
+ <div class="section-title">3. Fixed assignments</div>
+ <p class="small">Format: Secret Santa | Recipient. Remaining assignments will be generated randomly.</p>
+ <textarea id="fixedAssignments" style="min-height:165px"></textarea>
+
+ <button class="btn wide" id="create">Create / reset draw</button>
+ <button class="btn secondary wide" id="refresh">Refresh admin preview</button>
+
+ <div id="dashboard"></div>
+
+ <p class="note">Creating a new draw replaces the previous draw and resets all reveal statuses. Keep the host password private.</p>
+</section>
+
 </div>
 
 <div class="footer">Made for sharing gratitude • Keep your gift assignment secret</div>
+
 </main>
 
 <script>
+
 const FUNCTION_URL = "https://wbvmlurssclohxiwvidj.supabase.co/functions/v1/secret-draw";
+
 const PUBLISHABLE_KEY = "sb_publishable_LP_LpfQ5bkzbhWdsnVwlsQ_pTzMKejp";
 
 const DEFAULT_NAMES = [
@@ -165,6 +289,7 @@ $("names").value = DEFAULT_NAMES.join("\n");
 $("fixedAssignments").value = DEFAULT_FIXED.join("\n");
 
 async function api(action, body = {}) {
+
  const r = await fetch(FUNCTION_URL, {
   method: "POST",
   headers: {
@@ -180,6 +305,7 @@ async function api(action, body = {}) {
  }));
 
  if (!r.ok) throw new Error(data.error || "Request failed");
+
  return data;
 }
 
@@ -195,6 +321,7 @@ function getNames() {
 }
 
 function renderEmployeeIdFields() {
+
  const names = getNames();
  const container = $("employeeIdFields");
  const previous = {};
@@ -206,6 +333,7 @@ function renderEmployeeIdFields() {
  container.innerHTML = "";
 
  names.forEach(name => {
+
   const row = document.createElement("div");
   row.className = "id-row";
 
@@ -222,25 +350,32 @@ function renderEmployeeIdFields() {
 
   row.append(label, input);
   container.append(row);
+
  });
 }
 
 function getEmployeeIds() {
+
  const ids = {};
+
  $("employeeIdFields").querySelectorAll("input[data-employee]").forEach(input => {
   ids[input.dataset.employee] = input.value.trim();
  });
+
  return ids;
 }
 
 function getFixedAssignments() {
+
  const lines = $("fixedAssignments").value
   .split(/\r?\n/)
   .map(x => x.trim())
   .filter(Boolean);
 
  return lines.map(line => {
+
   const parts = line.split("|");
+
   if (parts.length !== 2) {
    throw new Error("Invalid fixed assignment format. Use: NAME | RECIPIENT");
   }
@@ -249,16 +384,21 @@ function getFixedAssignments() {
    giver: parts[0].trim(),
    recipient: parts[1].trim()
   };
+
  });
 }
 
 $("names").addEventListener("input", renderEmployeeIdFields);
+
 renderEmployeeIdFields();
 
 async function loadNames() {
+
  try {
+
   const d = await api("participants");
   const sel = $("employee");
+
   sel.innerHTML = "";
 
   const first = document.createElement("option");
@@ -267,23 +407,30 @@ async function loadNames() {
   sel.append(first);
 
   d.participants.forEach(p => {
+
    const option = document.createElement("option");
    option.value = p.name;
    option.textContent = p.name + (p.revealed ? " — Already revealed" : "");
    option.disabled = p.revealed;
+
    sel.append(option);
+
   });
 
   if (!d.participants.length) {
    say("employeeStatus", "The host has not created the draw yet.");
   }
+
  } catch (e) {
+
   $("employee").innerHTML = '<option value="">Names will appear after host setup</option>';
   say("employeeStatus", e.message);
+
  }
 }
 
 $("reveal").onclick = async () => {
+
  const name = $("employee").value;
  const employeeId = $("employeeId").value.trim();
 
@@ -299,9 +446,11 @@ $("reveal").onclick = async () => {
 
  $("reveal").disabled = true;
  $("employeeResult").classList.add("hidden");
+
  say("employeeStatus", "Verifying your details…");
 
  try {
+
   const d = await api("reveal", {name, employeeId});
 
   const result = $("employeeResult");
@@ -324,19 +473,73 @@ $("reveal").onclick = async () => {
 
   $("employeeId").value = "";
   $("employee").value = "";
+
   say("employeeStatus", "Your reveal is complete. This assignment cannot be revealed again.");
 
   await loadNames();
+
  } catch (e) {
+
   say("employeeStatus", e.message);
   await loadNames();
+
  } finally {
+
   $("reveal").disabled = false;
+
  }
 };
 
+// ADMIN LOGIN
+$("adminLogin").onclick = async () => {
+
+ const password = $("adminPass").value.trim();
+
+ if (!password) {
+  say("hostStatus", "Enter the host password.");
+  return;
+ }
+
+ $("adminLogin").disabled = true;
+ say("hostStatus", "Verifying host password...");
+
+ try {
+
+  const d = await api("status", {password});
+
+  $("adminLoginCard").classList.add("hidden");
+  $("adminPanel").classList.remove("hidden");
+
+  renderDashboard(d);
+
+ } catch (e) {
+
+  say("hostStatus", "Invalid host password. Please try again.");
+
+ } finally {
+
+  $("adminLogin").disabled = false;
+
+ }
+};
+
+// ADMIN LOGOUT
+$("adminLogout").onclick = () => {
+
+ $("adminPanel").classList.add("hidden");
+ $("adminLoginCard").classList.remove("hidden");
+
+ $("adminPass").value = "";
+ $("dashboard").innerHTML = "";
+
+ say("hostStatus", "");
+
+};
+
+// CREATE / RESET DRAW
 $("create").onclick = async () => {
- const password = $("adminPass").value;
+
+ const password = $("adminPass").value.trim();
  const names = getNames();
 
  if (!password) {
@@ -352,19 +555,25 @@ $("create").onclick = async () => {
  const employeeIds = getEmployeeIds();
 
  for (const name of names) {
+
   if (!employeeIds[name]) {
    say("hostStatus", "Please enter Employee ID for " + name + ".");
    return;
   }
+
  }
 
  let fixedAssignments;
 
  try {
+
   fixedAssignments = getFixedAssignments();
+
  } catch (e) {
+
   say("hostStatus", e.message);
   return;
+
  }
 
  const confirmed = confirm(
@@ -377,6 +586,7 @@ $("create").onclick = async () => {
  say("hostStatus", "Creating draw…");
 
  try {
+
   const d = await api("setup", {
    password,
    names,
@@ -384,7 +594,8 @@ $("create").onclick = async () => {
    fixedAssignments
   });
 
-  say("hostStatus",
+  say(
+   "hostStatus",
    "New draw created successfully for " + d.count + " employees."
   );
 
@@ -393,15 +604,81 @@ $("create").onclick = async () => {
 
   await loadNames();
   await refreshDashboard();
+
  } catch (e) {
+
   say("hostStatus", e.message);
+
  } finally {
+
   $("create").disabled = false;
+
  }
 };
 
+// ADMIN DASHBOARD DISPLAY
+function renderDashboard(d) {
+
+ const dashboard = $("dashboard");
+ dashboard.innerHTML = "";
+
+ const title = document.createElement("div");
+ title.className = "section-title";
+ title.textContent = "Admin preview — All assignments";
+
+ dashboard.append(title);
+
+ const list = document.createElement("div");
+ list.className = "assignment-list";
+
+ const header = document.createElement("div");
+ header.className = "assignment-row assignment-head";
+
+ ["Secret Santa", "Recipient", "Status"].forEach(text => {
+
+  const cell = document.createElement("div");
+  cell.textContent = text;
+  header.append(cell);
+
+ });
+
+ list.append(header);
+
+ d.participants.forEach(p => {
+
+  const row = document.createElement("div");
+  row.className = "assignment-row";
+
+  const giver = document.createElement("div");
+  giver.textContent = p.name;
+
+  const recipient = document.createElement("div");
+  recipient.textContent = p.recipient_name;
+
+  const status = document.createElement("span");
+  status.className = "pill " + (p.revealed ? "" : "pending");
+  status.textContent = p.revealed ? "Revealed" : "Pending";
+
+  row.append(giver, recipient, status);
+  list.append(row);
+
+ });
+
+ dashboard.append(list);
+
+ const revealed = d.participants.filter(p => p.revealed).length;
+
+ say(
+  "hostStatus",
+  `${d.participants.length} employees • ${revealed} revealed • ${d.participants.length - revealed} pending`
+ );
+
+}
+
+// REFRESH ADMIN PREVIEW
 async function refreshDashboard() {
- const password = $("adminPass").value;
+
+ const password = $("adminPass").value.trim();
 
  if (!password) {
   say("hostStatus", "Enter host password first.");
@@ -409,61 +686,23 @@ async function refreshDashboard() {
  }
 
  try {
+
   const d = await api("status", {password});
-  const dashboard = $("dashboard");
-  dashboard.innerHTML = "";
+  renderDashboard(d);
 
-  const title = document.createElement("div");
-  title.className = "section-title";
-  title.textContent = "Admin preview — All assignments";
-  dashboard.append(title);
-
-  const list = document.createElement("div");
-  list.className = "assignment-list";
-
-  const header = document.createElement("div");
-  header.className = "assignment-row assignment-head";
-
-  ["Secret Santa", "Recipient", "Status"].forEach(text => {
-   const cell = document.createElement("div");
-   cell.textContent = text;
-   header.append(cell);
-  });
-
-  list.append(header);
-
-  d.participants.forEach(p => {
-   const row = document.createElement("div");
-   row.className = "assignment-row";
-
-   const giver = document.createElement("div");
-   giver.textContent = p.name;
-
-   const recipient = document.createElement("div");
-   recipient.textContent = p.recipient_name;
-
-   const status = document.createElement("span");
-   status.className = "pill " + (p.revealed ? "" : "pending");
-   status.textContent = p.revealed ? "Revealed" : "Pending";
-
-   row.append(giver, recipient, status);
-   list.append(row);
-  });
-
-  dashboard.append(list);
-
-  const revealed = d.participants.filter(p => p.revealed).length;
-  say("hostStatus",
-   `${d.participants.length} employees • ${revealed} revealed • ${d.participants.length - revealed} pending`
-  );
  } catch (e) {
+
   say("hostStatus", e.message);
+
  }
 }
 
 $("refresh").onclick = refreshDashboard;
 
+// LOAD EMPLOYEE NAMES
 loadNames();
+
 </script>
+
 </body>
 </html>
